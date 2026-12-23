@@ -71,23 +71,23 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:buttonTint="@color/white"
-                    android:onClick="selectResolution1"
-                    android:text="@string/resolution1"
+                    android:onClick="selectResolution2"
+                    android:text="@string/resolution2"
                     android:textColor="@color/white" />
                 <RadioButton android:id="@+id/radio_button_resolution2"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:buttonTint="@color/white"
-                    android:onClick="selectResolution2"
-                    android:text="@string/resolution2"
+                    android:onClick="selectResolution3"
+                    android:text="@string/resolution3"
                     android:textColor="@color/white"
                     android:checked="true" /> <!-- default choice -->
                 <RadioButton android:id="@+id/radio_button_resolution3"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:buttonTint="@color/white"
-                    android:onClick="selectResolution3"
-                    android:text="@string/resolution3"
+                    android:onClick="selectResolution4"
+                    android:text="@string/resolution4"
                     android:textColor="@color/white"/>
             </RadioGroup>
         </ScrollView>

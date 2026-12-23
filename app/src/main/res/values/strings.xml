@@ -13,10 +13,11 @@
     <string name="resolution_header">Image Capture Resolution</string>
 
     <string name="resolution1">2592x1944 (4:3)</string>
-    <string name="resolution2">1600x1200 (4:3)</string>
-    <string name="resolution3">640x480 (4:3)</string>
-    <string name="resolution4">1920x1080 (16:9)</string>
-    <string name="resolution5">1280x720 (16:9)</string>
+    <string name="resolution2">1920x1440 (4:3)</string>
+    <string name="resolution3">1600x1200 (4:3)</string>
+    <string name="resolution4">640x480 (4:3)</string>
+    <string name="resolution5">1920x1080 (16:9)</string>
+    <string name="resolution6">1280x720 (16:9)</string>
 
     <string name="display_preview_resolution_header">Preview Infos</string>
     <string name="display_preview_resolution_checkbox">Show resolution</string>

@@ -52,27 +52,28 @@ import java.util.concurrent.ExecutionException;
 public class MainActivity extends AppCompatActivity {
     private ListenableFuture<ProcessCameraProvider> cameraProviderFuture;
     private static final String LOG_TAG = MainActivity.class.getSimpleName();
+    private static final Resolution DEFAULT_RESOLUTION = Resolution.resolution3;
 
     private PreviewView mPreviewView;
     private ImageButton mPictureListButton;
 
     private LinearLayout mSettingLayout;
-    private RadioButton mRadioButtonResolution1;
+    private RadioButton mDefaultResolutionButton;
 
     private ImageCapture mImageCapture;
     private Preview mPreview;
     private CameraSelector mCameraSelector;
     private ProcessCameraProvider mCameraProvider;
-    private ResolutionInfo mResolutionInfo;
     private TextView mResolutionTextview;
     private CheckBox mDisplayPreviewResolution;
 
     public enum Resolution {
         resolution1(2592, 1944, AspectRatio.RATIO_4_3),
-        resolution2(1600, 1200, AspectRatio.RATIO_4_3),
-        resolution3(640, 480, AspectRatio.RATIO_4_3),
-        resolution4(1920, 1080, AspectRatio.RATIO_16_9),
-        resolution5(1280, 720, AspectRatio.RATIO_16_9);
+        resolution2(1920, 1440, AspectRatio.RATIO_4_3),
+        resolution3(1600, 1200, AspectRatio.RATIO_4_3),
+        resolution4(640, 480, AspectRatio.RATIO_4_3),
+        resolution5(1920, 1080, AspectRatio.RATIO_16_9),
+        resolution6(1280, 720, AspectRatio.RATIO_16_9);
 
         private final int width;
         private final int height;
@@ -112,8 +113,8 @@ public class MainActivity extends AppCompatActivity {
 
         mSettingLayout = findViewById(R.id.layout_settings);
         assert mSettingLayout != null;
-        mRadioButtonResolution1 = findViewById(R.id.radio_button_resolution1);
-        assert mRadioButtonResolution1 != null;
+        mDefaultResolutionButton = findViewById(R.id.radio_button_resolution2);
+        assert mDefaultResolutionButton != null;
 
         mResolutionTextview = findViewById(R.id.resolution_textview);
         assert mResolutionTextview != null;
@@ -184,8 +185,7 @@ public class MainActivity extends AppCompatActivity {
 
                 mPreview = getPreview();
 
-                // TODO : get back current selected value instead
-                setImageCapture(Resolution.resolution2);
+                setImageCapture(DEFAULT_RESOLUTION);
 
                 mCameraSelector = new CameraSelector.Builder()
                         .build();
@@ -194,7 +194,7 @@ public class MainActivity extends AppCompatActivity {
 
                 mCameraProvider.bindToLifecycle(this, mCameraSelector, mPreview, mImageCapture);
 
-                mResolutionInfo = mPreview.getResolutionInfo();
+                ResolutionInfo mResolutionInfo = mPreview.getResolutionInfo();
                 if (mResolutionInfo != null) {
                     mResolutionTextview.setText(mResolutionInfo.getResolution().toString());
                 }
@@ -296,6 +296,10 @@ public class MainActivity extends AppCompatActivity {
         changeResolution(Resolution.resolution5);
     }
 
+    public void selectResolution6(View view) {
+        changeResolution(Resolution.resolution6);
+    }
+
     public void changeResolution(Resolution resolution) {
         mCameraProvider.unbind(mImageCapture);
         setImageCapture(resolution);
@@ -303,7 +307,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void resetSettings(View view) {
-        mRadioButtonResolution1.performClick();
+        mDefaultResolutionButton.performClick();
         if (mDisplayPreviewResolution.isChecked()) {
             mDisplayPreviewResolution.performClick();
         }
